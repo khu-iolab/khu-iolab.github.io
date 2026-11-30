@@ -24,21 +24,21 @@
   body { font-family: 'Inter', -apple-system, sans-serif; background: #fff; color: #1a1a25; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { text-decoration: none; color: inherit; }
   [id] { scroll-margin-top: 24px; }
-  a:hover { color: #00a882; }
+  a:hover { color: #186660; }
   .nav-l { color: rgba(255,255,255,0.85); transition: color 0.2s; }
-  .nav-l:hover { color: #5eead4; }
+  .nav-l:hover { color: #7CC4BC; }
   .nav-item { position: relative; padding-bottom: 12px; margin-bottom: -12px; }
   .nav-menu { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 6px); min-width: 168px; background: #111a2e; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 2px; opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; box-shadow: 0 18px 44px rgba(0,0,0,0.45); z-index: 300; }
   .nav-item:hover .nav-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   .nav-menu a { padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; font-weight: 500; color: rgba(255,255,255,0.75); white-space: nowrap; }
-  .nav-menu a:hover { background: rgba(94,234,212,0.12); color: #5eead4; }
+  .nav-menu a:hover { background: rgba(124,196,188,0.12); color: #7CC4BC; }
   .ft-l { color: #6a6a7a; }
-  .ft-l:hover { color: #00D4AA; }
+  .ft-l:hover { color: #1F7A73; }
   .pg-tab { position: relative; display: inline-flex; align-items: center; gap: 9px; padding: 10px 22px; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: -0.01em; color: #6a6a7a; background: transparent; border: none; border-radius: 10px; cursor: pointer; transition: color 0.22s, background 0.22s, box-shadow 0.22s; white-space: nowrap; }
   .pg-tab::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #c8ced6; transition: background 0.22s, box-shadow 0.22s; }
   .pg-tab:hover { color: #1a1a25; background: rgba(255,255,255,0.85); }
   .pg-tab[data-active="true"] { color: #fff; background: #0b1120; box-shadow: 0 6px 18px rgba(11,17,32,0.22); }
-  .pg-tab[data-active="true"]::before { background: #5eead4; box-shadow: 0 0 0 3px rgba(94,234,212,0.2); }
+  .pg-tab[data-active="true"]::before { background: #7CC4BC; box-shadow: 0 0 0 3px rgba(124,196,188,0.2); }
   #lb-ov { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;align-items:center;justify-content:center; }
   #lb-ov.open { display:flex; }
   #lb-ov img { max-width:90vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,0.6); }
@@ -62,7 +62,7 @@
     .mob-nav { display:none;position:fixed;inset:0;background:#0b1120;z-index:500;flex-direction:column;padding:64px 24px 32px;overflow-y:auto; }
     .mob-nav.open{ display:flex!important; }
     .mob-nav a{ display:block;padding:13px 0;font-size:0.97rem;font-weight:600;color:rgba(255,255,255,0.82);border-bottom:1px solid rgba(255,255,255,0.07); }
-    .mob-nav a:hover,.mob-nav a:active{ color:#5eead4; }
+    .mob-nav a:hover,.mob-nav a:active{ color:#7CC4BC; }
     .mob-x{ position:absolute;top:18px;right:20px;background:none;border:none;color:rgba(255,255,255,0.7);font-size:1.8rem;cursor:pointer;line-height:1;padding:4px; }
     [style*="padding:26px 52px"]{ padding-left:18px!important;padding-right:18px!important; }
     [style*="padding:80px 52px"]{ padding-left:18px!important;padding-right:18px!important;padding-top:44px!important;padding-bottom:44px!important; }
@@ -116,13 +116,13 @@
     <a href="index.html" style="display:flex;align-items:center;gap:11px;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;"><img src="figures/io-lab-icon-white-transparent.png" style="height:32px;width:32px;object-fit:contain;">IO-LAB</a>
     <div class="nav-links" style="display:flex;gap:30px;font-size:0.9rem;font-weight:500;">
         <div class="nav-item"><a href="members.html" class="nav-l"><span class="t-ko">구성원</span><span class="t-en">Members</span></a><div class="nav-menu"><a href="members.html#advisor"><span class="t-ko">지도교수</span><span class="t-en">Advisor</span></a><a href="members.html#researchers"><span class="t-ko">연구원</span><span class="t-en">Researchers</span></a></div></div>
-        <div class="nav-item"><a href="research.html" style="color:#5eead4;font-weight:600;"><span class="t-ko">연구분야</span><span class="t-en">Research</span></a><div class="nav-menu"><a href="research.html#logistics"><span class="t-ko">물류 최적화</span><span class="t-en">Logistics Optimization</span></a><a href="research.html#network"><span class="t-ko">네트워크 최적화</span><span class="t-en">Network Optimization</span></a><a href="research.html#production"><span class="t-ko">생산 최적화</span><span class="t-en">Production Optimization</span></a><a href="research.html#nextgen"><span class="t-ko">차세대 최적화</span><span class="t-en">Next-Gen Optimization</span></a></div></div>
+        <div class="nav-item"><a href="research.html" style="color:#7CC4BC;font-weight:600;"><span class="t-ko">연구분야</span><span class="t-en">Research</span></a><div class="nav-menu"><a href="research.html#logistics"><span class="t-ko">물류 최적화</span><span class="t-en">Logistics Optimization</span></a><a href="research.html#network"><span class="t-ko">네트워크 최적화</span><span class="t-en">Network Optimization</span></a><a href="research.html#production"><span class="t-ko">생산 최적화</span><span class="t-en">Production Optimization</span></a><a href="research.html#nextgen"><span class="t-ko">차세대 최적화</span><span class="t-en">Next-Gen Optimization</span></a></div></div>
         <div class="nav-item"><a href="publications.html" class="nav-l"><span class="t-ko">논문</span><span class="t-en">Publications</span></a><div class="nav-menu"><a href="publications.html#working">Working Papers</a><a href="publications.html#international"><span class="t-ko">국제 논문</span><span class="t-en">International</span></a><a href="publications.html#conference"><span class="t-ko">학회지</span><span class="t-en">Conference</span></a><a href="publications.html#presentations"><span class="t-ko">학회 발표</span><span class="t-en">Presentations</span></a><a href="publications.html#patent"><span class="t-ko">특허</span><span class="t-en">Patents</span></a></div></div>
         <div class="nav-item"><a href="projects.html" class="nav-l"><span class="t-ko">연구과제</span><span class="t-en">Projects</span></a><div class="nav-menu"><a href="projects.html#ongoing"><span class="t-ko">진행중인 과제</span><span class="t-en">Ongoing</span></a><a href="projects.html#completed"><span class="t-ko">완료한 과제</span><span class="t-en">Completed</span></a></div></div>
         <div class="nav-item"><a href="courses.html" class="nav-l"><span class="t-ko">교육자료</span><span class="t-en">Courses</span></a><div class="nav-menu"><a href="courses.html#ie325"><span class="t-ko">IE325 물류관리</span><span class="t-en">IE325 Logistics Management</span></a><a href="courses.html#ie315"><span class="t-ko">IE315 공급사슬관리</span><span class="t-en">IE315 Supply Chain Mgmt</span></a><a href="courses.html#ie216"><span class="t-ko">IE216 생산경영론</span><span class="t-en">IE216 Production &amp; Operations Mgmt</span></a><a href="courses.html#ie105"><span class="t-ko">IE105 산업경영공학의 이해</span><span class="t-en">IE105 Intro to IE &amp; Mgmt</span></a><a href="https://www.youtube.com/@IO-LAB-khu" target="_blank" style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg>YouTube</a><a href="https://www.instagram.com/khu_iolab/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg>Instagram</a></div></div>
         <div class="nav-item"><a href="community.html" class="nav-l"><span class="t-ko">커뮤니티</span><span class="t-en">Community</span></a><div class="nav-menu"><a href="community.html#news"><span class="t-ko">소식</span><span class="t-en">News</span></a><a href="community.html#contact"><span class="t-ko">연락처</span><span class="t-en">Contact</span></a></div></div>
       </div>
-    <div class="nav-lang" style="display:flex;align-items:center;gap:2px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);border-radius:20px;padding:3px 6px;font-size:0.72rem;font-weight:600;"><span class="nl-en" onclick="setLang('en')" style="cursor:pointer;padding:2px 6px;border-radius:14px;color:rgba(255,255,255,0.55);">EN</span><span style="color:rgba(255,255,255,0.3);">|</span><span class="nl-ko" onclick="setLang('ko')" style="cursor:pointer;padding:2px 6px;border-radius:14px;background:#5eead4;color:#0b1120;">KO</span></div>
+    <div class="nav-lang" style="display:flex;align-items:center;gap:2px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);border-radius:20px;padding:3px 6px;font-size:0.72rem;font-weight:600;"><span class="nl-en" onclick="setLang('en')" style="cursor:pointer;padding:2px 6px;border-radius:14px;color:rgba(255,255,255,0.55);">EN</span><span style="color:rgba(255,255,255,0.3);">|</span><span class="nl-ko" onclick="setLang('ko')" style="cursor:pointer;padding:2px 6px;border-radius:14px;background:#7CC4BC;color:#0b1120;">KO</span></div>
   <button class="mob-hbg" aria-label="메뉴 열기" onclick="document.getElementById('mob-nav').classList.add('open')"><span></span></button>
   </nav>
 
@@ -132,8 +132,8 @@
       <div style="position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 50%, rgba(11,17,32,0.96) 20%, rgba(11,17,32,0.78) 62%, rgba(11,17,32,0.6) 100%);"></div>
       <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(11,17,32,0.35) 0%, rgba(11,17,32,0) 40%, rgba(11,17,32,0.75) 100%);"></div>
     <div style="position:relative;z-index:2;max-width:1240px;margin:0 auto;">
-      <nav style="display:flex;align-items:center;gap:9px;font-size:0.78rem;color:rgba(255,255,255,0.55);margin-bottom:16px;"><a href="index.html" style="color:rgba(255,255,255,0.62);"><span class="t-ko">홈</span><span class="t-en">Home</span></a><span style="color:rgba(255,255,255,0.3);">/</span><span style="color:#5eead4;font-weight:600;"><span class="t-ko">연구분야</span><span class="t-en">Research Areas</span></span></nav>
-      <span style="font-family:'Space Grotesk',monospace;font-size:0.75rem;font-weight:600;color:#5eead4;letter-spacing:0.28em;text-transform:uppercase;">Research</span>
+      <nav style="display:flex;align-items:center;gap:9px;font-size:0.78rem;color:rgba(255,255,255,0.55);margin-bottom:16px;"><a href="index.html" style="color:rgba(255,255,255,0.62);"><span class="t-ko">홈</span><span class="t-en">Home</span></a><span style="color:rgba(255,255,255,0.3);">/</span><span style="color:#7CC4BC;font-weight:600;"><span class="t-ko">연구분야</span><span class="t-en">Research Areas</span></span></nav>
+      <span style="font-family:'Space Grotesk',monospace;font-size:0.75rem;font-weight:600;color:#7CC4BC;letter-spacing:0.28em;text-transform:uppercase;">Research</span>
       <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:3.8rem;font-weight:800;letter-spacing:-0.04em;line-height:1;color:#fff;margin-top:14px;"><span class="t-ko">연구분야</span><span class="t-en">Research Areas</span></h1>
       <p style="font-size:1.05rem;color:#94a3b8;margin-top:18px;max-width:620px;"><span class="t-ko">물류·네트워크·생산, 그리고 차세대 최적화 방법론까지 — IO-LAB의 네 가지 연구 축을 소개합니다.</span><span class="t-en">Logistics, Network, Production, and Next-Gen Optimization — introducing IO-LAB's four research pillars.</span></p>
     </div>
@@ -205,7 +205,7 @@
           </div>
         </div>
         <div style="margin-top:48px;border-top:1px solid rgba(0,0,0,0.08);padding-top:28px;">
-          <h4 style="font-family:'Space Grotesk',monospace;font-size:0.72rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#00D4AA;margin-bottom:14px;"><span class="t-ko">관련 논문</span><span class="t-en">Related Publications</span></h4>
+          <h4 style="font-family:'Space Grotesk',monospace;font-size:0.72rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#1F7A73;margin-bottom:14px;"><span class="t-ko">관련 논문</span><span class="t-en">Related Publications</span></h4>
           <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:#4a4a5a;line-height:1.6;">
             <li><strong>Jeong, H. Y.</strong>, Song, B. D. (2025). Optimizing Urban Logistics: VRP with Underground Transportation. <em>IEEE Transactions on Intelligent Transportation Systems</em>.</li>
             <li><strong>Jeong, H. Y.</strong>, Song, B. D. (2025). Optimization of Urban Logistics with Multi-Modal Systems: Airship-Vehicle Routing Problem. <em>Transportation Research Part E</em>.</li>
@@ -307,30 +307,30 @@
         </div>
         <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;">
           <div>
-            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:16px;"><span class="t-ko">생산 <span style="color:#00a882;">최적화</span></span><span class="t-en">Production <span style="color:#00a882;">Optimization</span></span></h2>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:16px;"><span class="t-ko">생산 <span style="color:#186660;">최적화</span></span><span class="t-en">Production <span style="color:#186660;">Optimization</span></span></h2>
             <p style="font-size:0.95rem;color:#4a4a5a;line-height:1.8;margin-bottom:14px;"><span class="t-ko">반도체 팹 내 OHT·AGV 배차 최적화를 통해 생산 처리량과 흐름 효율을 개선하고, FEM 시뮬레이션과 머신러닝을 결합한 공정 최적화로 열간 단조·딥드로잉의 품질을 향상시킵니다.</span><span class="t-en">We improve throughput and flow efficiency in semiconductor fabs via OHT/AGV dispatch optimization, and enhance hot forging and deep drawing quality through FEM-simulation combined with machine learning.</span></p>
             <p style="font-size:0.95rem;color:#4a4a5a;line-height:1.8;margin-bottom:26px;"><span class="t-ko">첨단 제조 현장의 스마트팩토리 전환에 기여하는 연구입니다.</span><span class="t-en">This research contributes to smart factory transformation in advanced manufacturing environments.</span></p>
             <div style="display:flex;flex-direction:column;">
               <div style="display:grid;grid-template-columns:56px 1fr;gap:18px;padding:20px 4px;border-top:1px solid rgba(0,0,0,0.08);">
-                <span style="font-family:'Space Grotesk',monospace;font-size:0.95rem;font-weight:600;color:#00a882;">01</span>
+                <span style="font-family:'Space Grotesk',monospace;font-size:0.95rem;font-weight:600;color:#186660;">01</span>
                 <div><h3 data-i18n="research.production.topic1.title" style="font-size:1.05rem;font-weight:700;margin-bottom:5px;"><span class="t-ko">팹 물류 디지털 트윈</span><span class="t-en">Fab Logistics Digital Twin</span></h3><p data-i18n="research.production.topic1.desc" style="font-size:0.87rem;color:#6a6a7a;line-height:1.7;"><span class="t-ko">반도체 팹의 OHT·AGV·AMR 배차, 경로, 교통 제어를 이산사건 시뮬레이션으로 재현해 혼잡을 줄이고 장비 가동률과 처리량을 높입니다.</span><span class="t-en">We replicate OHT/AGV/AMR dispatching, routing, and traffic control in semiconductor fabs via discrete-event simulation to reduce congestion and improve equipment utilization and throughput.</span></p></div>
               </div>
               <div style="display:grid;grid-template-columns:56px 1fr;gap:18px;padding:20px 4px;border-top:1px solid rgba(0,0,0,0.08);">
-                <span style="font-family:'Space Grotesk',monospace;font-size:0.95rem;font-weight:600;color:#00a882;">02</span>
+                <span style="font-family:'Space Grotesk',monospace;font-size:0.95rem;font-weight:600;color:#186660;">02</span>
                 <div><h3 data-i18n="research.production.topic2.title" style="font-size:1.05rem;font-weight:700;margin-bottom:5px;"><span class="t-ko">FEM+ML 공정 최적화</span><span class="t-en">FEM + ML Process Optimization</span></h3><p data-i18n="research.production.topic2.desc" style="font-size:0.87rem;color:#6a6a7a;line-height:1.7;"><span class="t-ko">유한요소 해석과 DNN-GA-MCS 프레임워크를 결합해 블랭크홀더 하중, 온도, 변형률 속도 등 핵심 공정 파라미터를 다목적으로 조정합니다.</span><span class="t-en">Finite element analysis is combined with a DNN-GA-MCS framework to multi-objectively tune key process parameters such as blank holder force, temperature, and strain rate.</span></p></div>
               </div>
               <div style="display:grid;grid-template-columns:56px 1fr;gap:18px;padding:20px 4px;border-top:1px solid rgba(0,0,0,0.08);border-bottom:1px solid rgba(0,0,0,0.08);">
-                <span style="font-family:'Space Grotesk',monospace;font-size:0.95rem;font-weight:600;color:#00a882;">03</span>
+                <span style="font-family:'Space Grotesk',monospace;font-size:0.95rem;font-weight:600;color:#186660;">03</span>
                 <div><h3 data-i18n="research.production.topic3.title" style="font-size:1.05rem;font-weight:700;margin-bottom:5px;"><span class="t-ko">지능형 제조 제어</span><span class="t-en">Intelligent Manufacturing Control</span></h3><p data-i18n="research.production.topic3.desc" style="font-size:0.87rem;color:#6a6a7a;line-height:1.7;"><span class="t-ko">불안정도 맵, 강화학습, 품질 지표를 연결해 열간 단조·스탬핑 공정의 결함을 줄이고 실시간 제어 정책을 설계합니다.</span><span class="t-en">We link instability maps, reinforcement learning, and quality indicators to reduce defects in hot forging and stamping processes, and to design real-time control policies.</span></p></div>
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:22px;">
-              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.28);color:#00a882;"><span class="t-ko">열간 단조</span><span class="t-en">Hot Forging</span></span>
-              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.28);color:#00a882;"><span class="t-ko">스탬핑</span><span class="t-en">Stamping</span></span>
-              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.28);color:#00a882;"><span class="t-ko">유한요소법 (FEM)</span><span class="t-en">FEM</span></span>
-              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.28);color:#00a882;"><span class="t-ko">공정 최적화</span><span class="t-en">Process Optimization</span></span>
-              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.28);color:#00a882;"><span class="t-ko">품질 제어</span><span class="t-en">Quality Control</span></span>
-              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.28);color:#00a882;"><span class="t-ko">지능형 제조</span><span class="t-en">Intelligent Manufacturing</span></span>
+              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(31,122,115,0.08);border:1px solid rgba(31,122,115,0.28);color:#186660;"><span class="t-ko">열간 단조</span><span class="t-en">Hot Forging</span></span>
+              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(31,122,115,0.08);border:1px solid rgba(31,122,115,0.28);color:#186660;"><span class="t-ko">스탬핑</span><span class="t-en">Stamping</span></span>
+              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(31,122,115,0.08);border:1px solid rgba(31,122,115,0.28);color:#186660;"><span class="t-ko">유한요소법 (FEM)</span><span class="t-en">FEM</span></span>
+              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(31,122,115,0.08);border:1px solid rgba(31,122,115,0.28);color:#186660;"><span class="t-ko">공정 최적화</span><span class="t-en">Process Optimization</span></span>
+              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(31,122,115,0.08);border:1px solid rgba(31,122,115,0.28);color:#186660;"><span class="t-ko">품질 제어</span><span class="t-en">Quality Control</span></span>
+              <span style="font-size:0.76rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(31,122,115,0.08);border:1px solid rgba(31,122,115,0.28);color:#186660;"><span class="t-ko">지능형 제조</span><span class="t-en">Intelligent Manufacturing</span></span>
             </div>
           </div>
           <div>
@@ -349,7 +349,7 @@
           </div>
         </div>
         <div style="margin-top:48px;border-top:1px solid rgba(0,0,0,0.08);padding-top:28px;">
-          <h4 style="font-family:'Space Grotesk',monospace;font-size:0.72rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#00D4AA;margin-bottom:14px;"><span class="t-ko">관련 논문</span><span class="t-en">Related Publications</span></h4>
+          <h4 style="font-family:'Space Grotesk',monospace;font-size:0.72rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#1F7A73;margin-bottom:14px;"><span class="t-ko">관련 논문</span><span class="t-en">Related Publications</span></h4>
           <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:#4a4a5a;line-height:1.6;">
             <li>Guo, F., <strong>Jeong, H. Y.</strong>, Park, D., Kim, G., Sung, B., Kim, N. (2024). Numerical optimization of variable blank holder force trajectories in stamping. <em>Materials</em>.</li>
             <li>Guo, F.†, <strong>Jeong, H. Y.</strong>†, Park, D., Sung, B., Kim, N.* (2024). Multi-objective optimization of blank holder force in deep drawing based on DNN-GA-MCS. <em>The International Journal of Advanced Manufacturing Technology</em>.</li>
@@ -420,7 +420,7 @@
           </div>
         </div>
         <div style="margin-top:48px;border-top:1px solid rgba(0,0,0,0.08);padding-top:28px;">
-          <h4 style="font-family:'Space Grotesk',monospace;font-size:0.72rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#00D4AA;margin-bottom:14px;"><span class="t-ko">관련 논문</span><span class="t-en">Related Publications</span></h4>
+          <h4 style="font-family:'Space Grotesk',monospace;font-size:0.72rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#1F7A73;margin-bottom:14px;"><span class="t-ko">관련 논문</span><span class="t-en">Related Publications</span></h4>
           <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:#4a4a5a;line-height:1.6;">
             <li><strong>Jeong, H. Y.</strong>, Song, B. D. (2025). Meta-Learning-Based Adaptive Operator Selection for Traveling Salesman Problem. <em>Applied Soft Computing</em>.</li>
             <li><strong>Jeong, H. Y.</strong>, Song, B. D. (2025). Optimizing Urban Logistics: VRP with Underground Transportation. <em>IEEE Transactions on Intelligent Transportation Systems</em>.</li>

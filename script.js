@@ -220,14 +220,14 @@ function showNotification(message) {
         position: fixed;
         bottom: 30px;
         right: 30px;
-        background: linear-gradient(135deg, #00D4AA, #7B68EE);
+        background: linear-gradient(135deg, #1F7A73, #2B4C7E);
         color: #0a0a0f;
         padding: 16px 24px;
         border-radius: 12px;
         font-weight: 600;
         z-index: 9999;
         animation: slideIn 0.5s ease;
-        box-shadow: 0 10px 40px rgba(0, 212, 170, 0.3);
+        box-shadow: 0 10px 40px rgba(31,122,115,0.3);
     `;
 
     const content = notification.querySelector('.notification-content');
@@ -448,7 +448,7 @@ window.addEventListener('load', () => {
 });
 
 // ===== Console Easter Egg =====
-console.log('%c🔬 IO LAB - Intelligent Optimization LAB', 'font-size: 20px; font-weight: bold; color: #00D4AA;');
+console.log('%c🔬 IO LAB - Intelligent Optimization LAB', 'font-size: 20px; font-weight: bold; color: #1F7A73;');
 console.log('%cInterested in our research? Contact us at ghy27@khu.ac.kr', 'font-size: 12px; color: #7B68EE;');
 
 // ===== Interactive Research Fields (from orlab) =====

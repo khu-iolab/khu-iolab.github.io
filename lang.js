@@ -6,11 +6,11 @@
     document.body.classList.toggle('lang-en',en);
     localStorage.setItem(KEY,lang);
     document.querySelectorAll('.nl-en').forEach(function(el){
-      el.style.background=en?'#5eead4':'';
+      el.style.background=en?'#7CC4BC':'';
       el.style.color=en?'#0b1120':'rgba(255,255,255,0.55)';
     });
     document.querySelectorAll('.nl-ko').forEach(function(el){
-      el.style.background=en?'':'#5eead4';
+      el.style.background=en?'':'#7CC4BC';
       el.style.color=en?'rgba(255,255,255,0.55)':'#0b1120';
     });
   }
