@@ -67,7 +67,7 @@
   .ig-dots span.on{background:#fff;}
   .ig-side{flex:1;padding:22px 24px;overflow-y:auto;}
   .ig-side .hd{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:14px;font-weight:700;font-size:.9rem;}
-  .ig-side .hd img{width:32px;height:32px;border-radius:50%;object-fit:cover;}
+  .ig-side .hd img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #e5e5e5;}
   .ig-side h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;color:#1a1a25;}
   .ig-side p{font-size:.92rem;color:#4a4a5a;line-height:1.65;}
   .ig-side .dt{font-family:'Space Grotesk',monospace;font-size:.78rem;color:#9a9aa8;margin-top:16px;}
@@ -425,7 +425,7 @@
   <a href="courses.html"><span class="t-ko">교육자료</span><span class="t-en">Courses</span></a>
   <a href="community.html"><span class="t-ko">커뮤니티</span><span class="t-en">Community</span></a>
 </div>
-<div id="ig-ov" onclick="if(event.target===this)igClose()"><button class="ig-x" onclick="igClose()">&times;</button><div class="ig-box"><div class="ig-media" id="ig-media"></div><div class="ig-side"><div class="hd"><img src="figures/logo-avatar.png" alt="IO-LAB">iolab_khu</div><h3 id="ig-t"></h3><p id="ig-p"></p><div class="dt" id="ig-d"></div></div></div></div>
+<div id="ig-ov" onclick="if(event.target===this)igClose()"><button class="ig-x" onclick="igClose()">&times;</button><div class="ig-box"><div class="ig-media" id="ig-media"></div><div class="ig-side"><div class="hd"><img src="figures/logo-avatar.png?v=2" alt="IO-LAB">iolab_khu</div><h3 id="ig-t"></h3><p id="ig-p"></p><div class="dt" id="ig-d"></div></div></div></div>
 <script>
 (function(){
   var posts=[].map.call(document.querySelectorAll('#news-src .eb-news'),function(n){
