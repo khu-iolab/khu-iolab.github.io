@@ -2,6 +2,15 @@
 // Add new items to the TOP of the array (newest first).
 const NEWS_ITEMS = [
     {
+        date: '2026.12.03',
+        badge: null,
+        title: { ko: '제22회 한국대학생 산업공학 프로젝트 경진대회 금상 수상', en: 'Gold Prize at the 22nd Korean Undergraduate IE Project Competition' },
+        desc: {
+            ko: '최승현 학생이 대한산업공학회 주최 「제22회 한국대학생 산업공학 프로젝트 경진대회」에서 <strong>「압력 기반 하역을 반영한 수소 재고-배송 최적화」</strong>로 금상을 수상하였습니다.',
+            en: 'Seunghyeon Choi won the Gold Prize at the 22nd Korean Undergraduate Industrial Engineering Project Competition hosted by the Korean Institute of Industrial Engineers (KIIE) with the project <strong>"Hydrogen Inventory-Routing Optimization with Pressure-Based Unloading"</strong>.'
+        }
+    },
+    {
         date: '2026.10.23',
         badge: null,
         title: { ko: '한국디지털산업학회 이사 부임', en: 'Appointed Director of KDIS' },
