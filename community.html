@@ -45,6 +45,34 @@
   .photo-card:hover > div > div { transform: scale(1.04); }
   .photo-card { cursor: zoom-in; }
   .apply-btn:hover { background: linear-gradient(120deg,#1F7A73,#2B4C7E) !important; transform: translateY(-2px); }
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+  .ig-tile{position:relative;aspect-ratio:1/1;overflow:hidden;cursor:pointer;background:#1F7A73;}
+  .ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+  .ig-tile:hover img{transform:scale(1.04);}
+  .ig-txt{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:9%;color:#fff;background:linear-gradient(135deg,#1F7A73,#2B4C7E);}
+  .ig-txt .d{font-family:'Space Grotesk',monospace;font-size:.8rem;opacity:.75;margin-bottom:8px;}
+  .ig-txt h4{font-size:clamp(.8rem,1.9vw,1.15rem);font-weight:700;line-height:1.35;}
+  .ig-multi{position:absolute;top:8px;right:8px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
+  .ig-hov{position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:flex-end;padding:12px;font-size:.85rem;font-weight:600;line-height:1.35;opacity:0;transition:opacity .25s;}
+  .ig-tile:hover .ig-hov{opacity:1;}
+  #ig-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9998;align-items:center;justify-content:center;padding:24px;}
+  #ig-ov.open{display:flex;}
+  .ig-box{background:#fff;border-radius:6px;overflow:hidden;display:flex;max-width:1000px;width:100%;max-height:88vh;}
+  .ig-media{flex:1.3;background:#000;position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;}
+  .ig-media img{max-width:100%;max-height:88vh;object-fit:contain;}
+  .ig-media .ig-txt{min-height:420px;}
+  .ig-nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.85);cursor:pointer;font-size:1rem;}
+  .ig-dots{position:absolute;bottom:10px;left:0;right:0;text-align:center;}
+  .ig-dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 3px;}
+  .ig-dots span.on{background:#fff;}
+  .ig-side{flex:1;padding:22px 24px;overflow-y:auto;}
+  .ig-side .hd{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:14px;font-weight:700;font-size:.9rem;}
+  .ig-side .hd img{width:32px;height:32px;border-radius:50%;object-fit:contain;border:1px solid #eee;}
+  .ig-side h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;color:#1a1a25;}
+  .ig-side p{font-size:.92rem;color:#4a4a5a;line-height:1.65;}
+  .ig-side .dt{font-family:'Space Grotesk',monospace;font-size:.78rem;color:#9a9aa8;margin-top:16px;}
+  .ig-x{position:fixed;top:14px;right:20px;color:#fff;font-size:2rem;background:none;border:none;cursor:pointer;}
+  @media(max-width:760px){.ig-box{flex-direction:column;overflow-y:auto}.ig-media{flex:none}.ig-hov{display:none}}
   #lb-ov { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;align-items:center;justify-content:center; }
   #lb-ov.open { display:flex; }
   #lb-ov img { max-width:90vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,0.6); }
@@ -155,8 +183,10 @@
 
   <!-- news panel -->
   <div data-tab-panel="news" data-screen-label="News" style="padding:64px 52px 90px;background:#fff;">
-    <div style="max-width:1240px;margin:0 auto;">
-      <div style="display:flex;flex-direction:column;">
+    <div style="max-width:935px;margin:0 auto;">
+      <div id="ig-grid" class="ig-grid"></div>
+      <!-- 소식 원본: 아래 목록을 고치면 그리드가 자동으로 만들어진다 (새 소식은 맨 위에 추가) -->
+      <div id="news-src" style="display:none;flex-direction:column;">
 
         <!-- 01 -->
         <div class="eb-news" style="display:grid;grid-template-columns:64px 150px 1fr;gap:26px;align-items:start;padding:30px 8px;border-top:1px solid rgba(0,0,0,0.08);transition:background 0.3s;">
@@ -395,6 +425,34 @@
   <a href="courses.html"><span class="t-ko">교육자료</span><span class="t-en">Courses</span></a>
   <a href="community.html"><span class="t-ko">커뮤니티</span><span class="t-en">Community</span></a>
 </div>
+<div id="ig-ov" onclick="if(event.target===this)igClose()"><button class="ig-x" onclick="igClose()">&times;</button><div class="ig-box"><div class="ig-media" id="ig-media"></div><div class="ig-side"><div class="hd"><img src="IO-LAB.png" alt="">iolab_khu</div><h3 id="ig-t"></h3><p id="ig-p"></p><div class="dt" id="ig-d"></div></div></div></div>
+<script>
+(function(){
+  var posts=[].map.call(document.querySelectorAll('#news-src .eb-news'),function(n){
+    var sp=n.children;
+    return {date:sp[1].textContent.trim(),t:n.querySelector('h3').innerHTML,p:n.querySelector('p').innerHTML,
+      imgs:[].map.call(n.querySelectorAll('figure [style*="background-image"]'),function(d){return d.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g,'');})};
+  });
+  var g=document.getElementById('ig-grid'),cur=null,k=0;
+  function txt(p){return '<div class="ig-txt"><div class="d">'+p.date+'</div><h4>'+p.t+'</h4></div>';}
+  posts.forEach(function(p,i){
+    var el=document.createElement('div');el.className='ig-tile';
+    el.innerHTML=(p.imgs.length?'<img loading="lazy" src="'+p.imgs[0]+'" alt="">':txt(p))+
+      (p.imgs.length>1?'<svg class="ig-multi" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm-4 4v14a2 2 0 0 0 2 2h14v-2H6V6z"/></svg>':'')+
+      (p.imgs.length?'<div class="ig-hov">'+p.t+'</div>':'');
+    el.onclick=function(){igOpen(i);};g.appendChild(el);
+  });
+  function draw(){var p=cur,m=document.getElementById('ig-media');
+    if(!p.imgs.length){m.innerHTML=txt(p);return;}
+    var h='<img src="'+p.imgs[k]+'" alt="">';
+    if(p.imgs.length>1){h+='<button class="ig-nav" style="left:10px" onclick="igMv(-1)">&#8249;</button><button class="ig-nav" style="right:10px" onclick="igMv(1)">&#8250;</button><div class="ig-dots">'+p.imgs.map(function(_,j){return '<span'+(j===k?' class="on"':'')+'></span>';}).join('')+'</div>';}
+    m.innerHTML=h;}
+  window.igOpen=function(i){cur=posts[i];k=0;draw();document.getElementById('ig-t').innerHTML=cur.t;document.getElementById('ig-p').innerHTML=cur.p;document.getElementById('ig-d').textContent=cur.date;document.getElementById('ig-ov').classList.add('open');document.body.style.overflow='hidden';};
+  window.igClose=function(){document.getElementById('ig-ov').classList.remove('open');document.body.style.overflow='';};
+  window.igMv=function(d){k=(k+d+cur.imgs.length)%cur.imgs.length;draw();};
+  document.addEventListener('keydown',function(e){if(!document.getElementById('ig-ov').classList.contains('open'))return;if(e.key==='Escape')igClose();else if(cur.imgs.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))igMv(e.key==='ArrowLeft'?-1:1);});
+})();
+</script>
 <div id="lb-ov" onclick="if(event.target===this)lbClose()">
   <button class="lb-close" onclick="lbClose()">&#xD7;</button>
   <button class="lb-nav" id="lb-prev" onclick="lbNav(-1)">&#8249;</button>
