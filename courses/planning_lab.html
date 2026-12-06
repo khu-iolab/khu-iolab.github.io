@@ -66,10 +66,22 @@
   .board button.frozen{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--soft)}
   .board button.slushy{background:var(--mid)}
   .board button.has{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .board button.has .w{color:#fff;opacity:.85}
   .log{margin-top:10px;font-size:13px;max-height:168px;overflow:auto}
   .log div{padding:5px 0;border-bottom:1px solid var(--line)}
   .log .yes{color:var(--accent)} .log .no{color:var(--warn)}
   footer{max-width:1160px;margin:0 auto;padding:0 14px 40px;color:var(--muted);font-size:12px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:12px}
+  .grid4 h3{margin:0 0 4px;font-size:13px;color:var(--accent)}
+  table.mt{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px;font-variant-numeric:tabular-nums}
+  table.mt th,table.mt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:center}
+  table.mt th:first-child,table.mt td:first-child{text-align:left;white-space:nowrap}
+  table.mt thead th{color:var(--accent);font-size:12px}
+  table.mt tr.key td{font-weight:700}
+  table.mt td.neg{color:var(--warn);font-weight:700}
+  table.mt td.diff{color:var(--accent);font-weight:700;background:var(--soft)}
+  table.mt input{width:52px;padding:3px 4px;border:1px solid var(--accent2);border-radius:5px;
+    background:var(--soft);color:var(--ink);font-size:13px;text-align:center}
   .hint{font-size:12px;color:var(--muted);margin-top:6px}
 </style>
 </head>
@@ -77,13 +89,13 @@
 <header>
   <div class="k">IE216 · Lecture 10 · Aggregate Planning &amp; Master Scheduling</div>
   <h1>계획 놀이터</h1>
-  <p>막대를 끌어 생산계획을 직접 그린다. 재고와 백오더가 면적으로 차오르고 비용이 바로 따라온다.</p>
+  <p>① 막대를 끌어 총괄생산계획을 그린다. ② MPS 로트를 걸고 PAB · ATP · ATP-C · ATP-CL을 표와 그래프로 본다.</p>
 </header>
 
 <main>
   <nav role="tablist">
-    <button role="tab" id="t1" aria-selected="true" onclick="tab(1)">① 생산계획 그리기</button>
-    <button role="tab" id="t2" aria-selected="false" onclick="tab(2)">② 기준일정 게임</button>
+    <button role="tab" id="t1" aria-selected="true" onclick="tab(1)">① 총괄생산계획 (Aggregate Planning)</button>
+    <button role="tab" id="t2" aria-selected="false" onclick="tab(2)">② 기준생산계획 (MPS)</button>
   </nav>
 
   <!-- ══════════ TAB 1 ══════════ -->
@@ -146,41 +158,56 @@
   <!-- ══════════ TAB 2 ══════════ -->
   <section id="s2" hidden>
     <div class="card">
-      <h2>8주를 책임진다</h2>
-      <p class="sub">주를 누르면 70개짜리 생산 로트가 하나 붙고, 다시 누르면 하나 빠진다.
-        투영재고가 0 아래로 내려가지 않게 만드는 것이 1차 목표다.</p>
+      <h2>MPS · 8주를 책임진다</h2>
+      <p class="sub">주를 누르면 70개짜리 MPS 로트가 하나 붙고, 누를 때마다 하나씩 늘었다가 0으로 돌아간다.
+        PAB(투영재고)가 0 아래로 내려가지 않게 만드는 것이 1차 목표다.</p>
       <div class="board" id="board"></div>
       <div class="stat">
         <div><span>부족한 주</span><b id="gShort">—</b></div>
-        <div><span>총 재고비</span><b id="gInv">—</b></div>
+        <div><span>총 재고</span><b id="gInv">—</b></div>
         <div><span>그대로 수락</span><b id="gWon">—</b></div>
         <div><span>조정 필요</span><b id="gLost">—</b></div>
       </div>
       <div class="fields" style="margin-bottom:10px">
-        <div class="f"><label>안전재고</label><input id="safety" type="number" value="0"></div>
+        <div class="f"><label>기초재고</label><input id="begin" type="number" value="64"></div>
         <div class="f"><label>로트 크기</label><input id="lot" type="number" value="70"></div>
+        <div class="f"><label>안전재고</label><input id="safety" type="number" value="0"></div>
       </div>
       <div class="bar">
-        <button class="act ghost" onclick="ruleFill()">교재 규칙으로 걸기</button>
+        <button class="act ghost" onclick="ruleFill()">교재 규칙으로 MPS 걸기</button>
         <button class="act gold" onclick="solveMPS()">최적해 (결품 없이 재고 최소)</button>
-        <button class="act ghost" onclick="resetGame()">처음부터</button>
+        <button class="act ghost" onclick="preset('book')">교재 예제로</button>
+        <button class="act ghost" onclick="preset('short')">5주 주문 90 (ATP-CL 예시)</button>
+        <button class="act ghost" onclick="resetGame()">MPS 비우기</button>
       </div>
-      <div class="msg" id="m2">주 칸을 눌러 직접 걸어 보고, 두 버튼과 비교한다.
-        투영재고가 안전재고 아래로 내려가는 주가 하나도 없어야 한다.</div>
+      <div class="msg" id="m2">주 칸을 눌러 MPS를 직접 걸어 보고, 두 버튼과 비교한다.
+        아래 표의 확정주문 칸은 직접 고칠 수 있다.</div>
     </div>
 
     <div class="card">
-      <h2>투영재고와 ATP</h2>
-      <p class="sub">위 꺾은선이 투영재고, 아래 막대가 ATP다. 빨간 구간은 재고가 0 아래로 내려간 주다.</p>
-      <div id="mpsChart"></div>
-      <div class="legend">
-        <em><i class="sw" style="background:var(--accent)"></i>투영재고</em>
-        <em><i class="sw" style="background:var(--accent2)"></i>ATP</em>
-        <em><i class="sw" style="background:var(--warn)"></i>결품</em>
-        <em>frozen 1–3주 · slushy 4–5주 · liquid 6–8주</em>
+      <h2>MPS 표</h2>
+      <p class="sub">강의 슬라이드와 같은 표다. 요구량 = max(예측, 확정주문). 초록 칸(예측·확정주문)은 고칠 수 있다.</p>
+      <div style="overflow-x:auto"><table id="tbl2" class="mt"></table></div>
+      <div class="msg" id="m3"></div>
+    </div>
+
+    <div class="card">
+      <h2>네 줄을 그래프로</h2>
+      <p class="sub">PAB · 이산 ATP · ATP-C · ATP-CL을 따로 그린다. ATP-CL 그래프의 회색 점선은 ATP-C다.</p>
+      <div class="grid4">
+        <div><h3>PAB (투영재고)</h3><div id="gPAB"></div></div>
+        <div><h3>ATP (이산)</h3><div id="gATP"></div></div>
+        <div><h3>ATP-C (누적)</h3><div id="gATPC"></div></div>
+        <div><h3>ATP-CL (누적 · 앞을 내다봄)</h3><div id="gATPCL"></div></div>
       </div>
-      <h2 style="margin-top:18px">영업의 네 가지 요청</h2>
-      <p class="sub">63번 슬라이드의 네 건이다. 지금 걸어 둔 계획으로 각각 무엇이라 답해야 하는지 바로 계산한다.</p>
+      <p class="hint">ATP = 그 MPS 물량 − 다음 MPS 직전 주까지의 확정주문 (1주는 기초재고 포함) ·
+        ATP-C = 이산 ATP를 앞에서부터 더한 값 · ATP-CL = 뒤에서 음수가 나오면 바로 앞 MPS 주의 ATP에서 미리 떼어 낸 뒤 더한 값.
+        frozen 1–3주 · slushy 4–5주 · liquid 6–8주.</p>
+    </div>
+
+    <div class="card">
+      <h2>영업의 네 가지 요청</h2>
+      <p class="sub">"What Can You Promise?" 슬라이드의 네 건이다. 지금 걸어 둔 MPS로 각각 무엇이라 답해야 하는지 바로 계산한다.</p>
       <div class="log" id="log"></div>
     </div>
   </section>
@@ -399,15 +426,17 @@ function solve(){
 const FORE = [30,30,30,30,40,40,40,40];
 let ORD = [33,20,10,4,2,0,0,0];
 let lots = [0,0,0,0,0,0,0,0];
-const BEGIN = 64, FROZEN = 3, SLUSHY = 2;
+let FORE2 = [30,30,30,30,40,40,40,40];
+const FROZEN = 3, SLUSHY = 2;
+const BEG = () => V('begin');
 const LOTSZ = () => Math.max(1, V('lot'));
 const SAFE = () => V('safety');
 
 function mpsCalc(){
-  let inv = BEGIN; const poh = [], mps = [];
+  let inv = BEG(); const poh = [], mps = [];
   for (let i=0;i<8;i++){
     const m = lots[i]*LOTSZ();
-    const end = inv - Math.max(FORE[i], ORD[i]) + m;
+    const end = inv - Math.max(FORE2[i], ORD[i]) + m;
     poh.push(end); mps.push(m); inv = end;
   }
   const atp = [];
@@ -416,9 +445,22 @@ function mpsCalc(){
     let next = 8;
     for (let j=i+1;j<8;j++) if (mps[j]>0){ next = j; break; }
     let comm = 0; for (let j=i;j<next;j++) comm += ORD[j];
-    atp.push((i===0 ? BEGIN + mps[0] : mps[i]) - comm);
+    atp.push((i===0 ? BEG() + mps[0] : mps[i]) - comm);
   }
-  return {poh, mps, atp};
+  // ATP-C: 이산 ATP를 앞에서부터 누적
+  const atpc = []; let run = 0;
+  for (let i=0;i<8;i++){ if (atp[i]!==null) run += atp[i]; atpc.push(run); }
+  // ATP-CL: 뒤에서부터 음수를 바로 앞 ATP 칸으로 넘긴 뒤 누적
+  const adj = atp.slice();
+  for (let i=7;i>0;i--){
+    if (adj[i]!==null && adj[i] < 0){
+      let k=i-1; while (k>0 && adj[k]===null) k--;
+      adj[k] += adj[i]; adj[i] = 0;
+    }
+  }
+  const atpcl = []; run = 0;
+  for (let i=0;i<8;i++){ if (adj[i]!==null) run += adj[i]; atpcl.push(run); }
+  return {poh, mps, atp, atpc, atpcl, adj};
 }
 function atpAt(w, atp){           // ATP 덩어리를 찾아 준다 (w = 1-based)
   for (let i=w-1;i>=0;i--) if (atp[i]!==null) return {i, v:atp[i]};
@@ -443,44 +485,95 @@ function toggle(i){
   render2();
 }
 
-function chart2(){
-  const {poh, atp} = mpsCalc();
-  const W2 = 860, H2 = 300, P = 48, PBt = 28;
-  const lo = Math.min(-40, ...poh), hi = Math.max(120, ...poh);
-  const y = v => 150 - (v - lo) / (hi - lo) * 120;
-  const bw = (W2 - P - 14) / 8;
-  let g = `<svg viewBox="0 0 ${W2} ${H2}" xmlns="http://www.w3.org/2000/svg">`;
-  g += `<line x1="${P}" y1="${y(0)}" x2="${W2-10}" y2="${y(0)}" stroke="var(--line)"/>`;
-  g += `<text x="${P-7}" y="${y(0)+4}" font-size="10" fill="var(--muted)" text-anchor="end">0</text>`;
+/* 작은 그래프 하나: kind = 'line' | 'bar' | 'step' */
+function mini(id, vals, kind, opt={}){
+  const W=460, H=236, L=38, R=10, T=18, B=50;
+  const all = vals.filter(v=>v!==null).concat(opt.ghost||[]).concat([0]);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (hi-lo < 40){ hi = lo + 40; }
+  const pad = (hi-lo)*0.12; lo -= (lo<0?pad:0); hi += pad;
+  const bw = (W-L-R)/8, X = i => L + i*bw + bw/2;
+  const Y = v => T + (hi - v)/(hi - lo)*(H-T-B);
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
   for (let i=0;i<8;i++){
-    const zone = i<FROZEN ? 'var(--accent)' : (i<FROZEN+SLUSHY ? 'var(--mid)' : 'var(--soft)');
-    g += `<rect x="${P+i*bw}" y="${H2-20}" width="${bw-2}" height="12" fill="${zone}" rx="2"/>`;
-    g += `<text x="${P+i*bw+bw/2}" y="${H2-26}" font-size="10" fill="var(--muted)" text-anchor="middle">${i+1}주</text>`;
-    if (poh[i] < SAFE())
-      g += `<rect x="${P+i*bw}" y="${y(0)}" width="${bw-2}" height="${y(poh[i])-y(0)}" fill="var(--warn)" opacity=".35"/>`;
-    const a = atp[i];
-    if (a !== null){
-      const hgt = Math.max(2, Math.min(84, a/2));
-      g += `<rect x="${P+i*bw+bw*0.22}" y="${236-hgt}" width="${bw*0.56}" height="${hgt}"
-             fill="var(--accent2)" rx="3"/>
-            <text x="${P+i*bw+bw/2}" y="${232-hgt}" font-size="11" fill="var(--accent)"
-             text-anchor="middle" font-weight="700">${a}</text>`;
-    }
+    const zone = i<FROZEN ? 'var(--accent)' : (i<FROZEN+SLUSHY ? 'var(--accent2)' : 'var(--soft)');
+    g += `<rect x="${L+i*bw+1}" y="${H-12}" width="${bw-2}" height="5" rx="2" fill="${zone}" opacity=".7"/>`;
+    g += `<text x="${X(i)}" y="${H-17}" font-size="11" fill="var(--muted)" text-anchor="middle">${i+1}</text>`;
   }
-  const pts = poh.map((v,i)=>`${P+i*bw+bw/2},${y(v)}`).join(' ');
-  g += `<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
-  poh.forEach((v,i)=>{
-    g += `<circle cx="${P+i*bw+bw/2}" cy="${y(v)}" r="4" fill="${v<SAFE()?'var(--warn)':'var(--accent)'}"/>
-          <text x="${P+i*bw+bw/2}" y="${y(v)-10}" font-size="11" text-anchor="middle"
-           fill="${v<SAFE()?'var(--warn)':'var(--ink)'}">${v}</text>`;
-  });
-  g += `<text x="${P}" y="248" font-size="11" fill="var(--accent2)">ATP</text></svg>`;
-  document.getElementById('mpsChart').innerHTML = g;
+  g += `<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="var(--muted)" stroke-width="1"/>`;
+  g += `<text x="${L-6}" y="${Y(0)+4}" font-size="10" fill="var(--muted)" text-anchor="end">0</text>`;
+  g += `<text x="${L-6}" y="${Y(hi)+10}" font-size="10" fill="var(--muted)" text-anchor="end">${Math.round(hi)}</text>`;
+  const col = v => v<0 ? 'var(--warn)' : (opt.color||'var(--accent)');
+  const stepPath = arr => {
+    let d = `M ${L} ${Y(arr[0])}`;
+    arr.forEach((v,i)=>{ d += ` L ${L+i*bw} ${Y(v)} L ${L+(i+1)*bw} ${Y(v)}`; });
+    return d;
+  };
+  if (opt.ghost) g += `<path d="${stepPath(opt.ghost)}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  if (kind==='bar'){
+    vals.forEach((v,i)=>{ if (v===null) return;
+      const y0=Y(0), y1=Y(v);
+      g += `<rect x="${L+i*bw+bw*.2}" y="${Math.min(y0,y1)}" width="${bw*.6}" height="${Math.max(2,Math.abs(y1-y0))}" rx="3" fill="${col(v)}"/>`;
+      g += `<text x="${X(i)}" y="${v<0? y1+13 : y1-5}" font-size="12" font-weight="700" fill="${col(v)}" text-anchor="middle">${v}</text>`;
+    });
+  } else if (kind==='step'){
+    g += `<path d="${stepPath(vals)}" fill="none" stroke="${opt.color||'var(--accent)'}" stroke-width="2.6"/>`;
+    vals.forEach((v,i)=>{ if (i>0 && v===vals[i-1]) return;
+      g += `<text x="${X(i)}" y="${Y(v)-6}" font-size="12" font-weight="700" fill="${col(v)}" text-anchor="middle">${v}</text>`; });
+  } else {
+    vals.forEach((v,i)=>{ if (v < SAFE()) g += `<rect x="${L+i*bw+1}" y="${Y(0)}" width="${bw-2}" height="${Math.max(0,Y(v)-Y(0))}" fill="var(--warn)" opacity=".25"/>`; });
+    g += `<polyline points="${vals.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+    vals.forEach((v,i)=>{
+      g += `<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${v<SAFE()?'var(--warn)':'var(--accent)'}"/>`;
+      g += `<text x="${X(i)}" y="${Y(v)-9}" font-size="12" fill="${v<SAFE()?'var(--warn)':'var(--ink)'}" text-anchor="middle">${v}</text>`; });
+    (opt.mps||[]).forEach((m,i)=>{ if (m>0) g += `<text x="${X(i)}" y="${H-31}" font-size="10" fill="var(--accent)" font-weight="700" text-anchor="middle">MPS +${m}</text>`; });
+  }
+  g += '</svg>';
+  document.getElementById(id).innerHTML = g;
 }
-
+function chart2(){
+  const r = mpsCalc();
+  mini('gPAB', r.poh, 'line', {mps:r.mps});
+  mini('gATP', r.atp, 'bar', {color:'var(--accent2)'});
+  mini('gATPC', r.atpc, 'step', {color:'var(--ink)'});
+  mini('gATPCL', r.atpcl, 'step', {color:'var(--accent)', ghost:r.atpc});
+}
+function table2(){
+  const r = mpsCalc();
+  const head = '<thead><tr><th>기초재고 '+BEG()+'</th>' + [1,2,3,4,5,6,7,8].map(w=>`<th>${w}주</th>`).join('') + '</tr></thead>';
+  const cell = (v,cls='') => `<td class="${cls}">${v===null||v===''?'':v}</td>`;
+  let h = head + '<tbody>';
+  h += '<tr><td>Forecast (예측)</td>' + FORE2.map((v,i)=>`<td><input data-k="f" data-i="${i}" type="number" value="${v}"></td>`).join('') + '</tr>';
+  h += '<tr><td>Customer orders (확정주문)</td>' + ORD.map((v,i)=>`<td><input data-k="o" data-i="${i}" type="number" value="${v}"></td>`).join('') + '</tr>';
+  h += '<tr><td>PAB (투영재고)</td>' + r.poh.map(v=>cell(v, v<SAFE()?'neg':'')).join('') + '</tr>';
+  h += '<tr><td>MPS</td>' + r.mps.map(v=>cell(v||'')).join('') + '</tr>';
+  h += '<tr class="key"><td>ATP (이산)</td>' + r.atp.map(v=>cell(v, v!==null&&v<0?'neg':'')).join('') + '</tr>';
+  h += '<tr><td>ATP-C (누적)</td>' + r.atpc.map(v=>cell(v, v<0?'neg':'')).join('') + '</tr>';
+  h += '<tr class="key"><td>ATP-CL (앞을 내다봄)</td>' + r.atpcl.map((v,i)=>cell(v, v<0?'neg':(v!==r.atpc[i]?'diff':''))).join('') + '</tr>';
+  h += '</tbody>';
+  document.getElementById('tbl2').innerHTML = h;
+  document.querySelectorAll('#tbl2 input').forEach(inp=>inp.addEventListener('change', e=>{
+    const k=e.target.dataset.k, i=+e.target.dataset.i, v=Math.max(0, parseFloat(e.target.value)||0);
+    if (k==='f') FORE2[i]=v; else ORD[i]=v;
+    render2();
+  }));
+  const neg = r.atp.map((v,i)=>v!==null&&v<0?i+1:null).filter(Boolean);
+  const diff = r.atpcl.map((v,i)=>v!==r.atpc[i]?i+1:null).filter(Boolean);
+  const m = document.getElementById('m3');
+  if (!r.mps.some(x=>x>0)){ m.className='msg'; m.innerHTML='아직 MPS가 없다. 위 주 칸을 누르거나 <b>교재 규칙으로 MPS 걸기</b>를 누른다.'; return; }
+  if (!neg.length){
+    m.className='msg';
+    m.innerHTML = `이산 ATP에 음수가 없다. 모든 MPS 로트가 자기 구간 확정주문을 다 감당하므로 <b>ATP-CL = ATP-C</b>다.`;
+  } else {
+    m.className='msg bad';
+    m.innerHTML = `${neg.join('·')}주 이산 ATP가 음수다. 그 MPS 로트만으로는 확정주문을 못 채운다. ` +
+      `ATP-C는 그대로 더해 앞 주에 너무 많이 약속하게 두고, ATP-CL은 그만큼 앞 MPS 주에서 미리 떼어 ` +
+      (diff.length ? `<b>${diff.join('·')}주</b> 값을 줄인다.` : '둔다.');
+  }
+}
 function render2(){
   const {poh} = mpsCalc();
-  board(); chart2();
+  board(); table2(); chart2();
   const short = poh.filter(v=>v<SAFE()).length;
   const invCost = poh.reduce((a,v)=>a + Math.max(v,0), 0);
   document.getElementById('gShort').textContent = short + '주';
@@ -507,10 +600,11 @@ function requests(){
     const z = zoneOf(r.w);
     if (r.kind === 'order'){
       const {i, v} = atpAt(r.w, atp);
+      const cl = mpsCalc().atpcl[r.w-1];
       const ok = r.qty <= v;
       return {ok, t:`${r.t} → ${ok ? `약속할 수 있다. ${i+1}주 ATP ${v}개 안이다.`
         : `${v}개까지만 약속할 수 있다. ${i+1}주 ATP가 ${v}개다.`}
-        (${r.w}주 투영재고는 ${poh[r.w-1]}개지만 그 안에는 이미 약속한 물량이 있다 · ${z})`};
+        (${r.w}주 PAB는 ${poh[r.w-1]}개지만 그 안에는 이미 약속한 물량이 있다 · ATP-CL로 보면 ${r.w}주까지 누적 ${cl}개 · ${z})`};
     }
     if (r.kind === 'move')
       return {ok:false, t:`${r.t} → ${r.w}주는 ${z} 구간이다. ` +
@@ -535,7 +629,7 @@ function ruleFill(){
   document.getElementById('m2').className = 'msg';
   document.getElementById('m2').innerHTML =
     `교재 규칙으로 걸면 <b>${weeks.join('주 · ')}주</b>에 로트가 붙는다. ` +
-    `투영재고가 안전재고 ${SAFE()}개 아래로 내려가는 주마다 하나씩 건 결과다. ` +
+    `PAB가 안전재고 ${SAFE()}개 아래로 내려가는 주마다 하나씩 건 결과다. ` +
     `재고 합계 ${fmt(mpsCalc().poh.reduce((a,v)=>a+Math.max(v,0),0))}개.`;
 }
 
@@ -574,15 +668,27 @@ function solveMPS(){
 }
 
 function resetGame(){
-  ORD = [33,20,10,4,2,0,0,0];
   lots = [0,0,0,0,0,0,0,0];
   render2();
   document.getElementById('m2').className = 'msg';
-  document.getElementById('m2').textContent = '처음 상태다. 기초재고 64개, 로트 70개.';
+  document.getElementById('m2').textContent = 'MPS를 비웠다. 주 칸을 눌러 다시 건다.';
+}
+function preset(kind){
+  FORE2 = [30,30,30,30,40,40,40,40];
+  ORD = kind==='short' ? [33,20,10,4,90,0,0,0] : [33,20,10,4,2,0,0,0];
+  document.getElementById('begin').value = 64;
+  document.getElementById('lot').value = 70;
+  document.getElementById('safety').value = 0;
+  lots = [0,0,1,0,1,0,1,1];
+  render2();
+  const m = document.getElementById('m2'); m.className = 'msg';
+  m.innerHTML = kind==='short'
+    ? '5주 확정주문만 90으로 바꾸고 <b>MPS는 3·5·7·8주 그대로</b> 두었다. 5주 PAB가 음수라 원래 규칙이면 로트를 더 걸어야 하지만, 여기서는 ATP-C와 ATP-CL의 차이를 보려고 고정했다. 3·4주 값이 67과 47로 갈라진다.'
+    : '교재 예제다. 기초재고 64, MPS 70이 3·5·7·8주. ATP는 11 · 56 · 68 · 70 · 70이고, 음수가 없어 ATP-C와 ATP-CL이 같다.';
 }
 
 /* init */
-draw(); render2();
+draw(); preset('book');
 document.querySelectorAll('#s1 .fields input').forEach(i=>i.addEventListener('change', draw));
 document.querySelectorAll('#s2 .fields input').forEach(i=>i.addEventListener('change', render2));
 </script>
