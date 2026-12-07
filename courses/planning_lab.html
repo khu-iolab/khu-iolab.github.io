@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IE216 Lecture 10 실습기 — 계획 놀이터</title>
+<title>IE216 Lecture 10 실습기 · 총괄생산계획과 MPS</title>
 <style>
   :root{
     --accent:#2F6B4F; --accent2:#7FB89A; --soft:#E7EEE9; --mid:#DCEFE2;
@@ -19,83 +19,85 @@
     }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+  body{margin:0;background:var(--card);color:var(--ink);line-height:1.55;font-size:15px;
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif}
-  header{background:var(--accent);color:#fff;padding:20px 18px 16px}
-  header .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
-  header h1{margin:3px 0 2px;font-size:22px}
-  header p{margin:0;font-size:13px;opacity:.9}
-  main{max-width:1160px;margin:0 auto;padding:16px 14px 60px}
-  nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
-  nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);
-    padding:9px 15px;border-radius:999px;font-size:14px;cursor:pointer}
-  nav button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  header{max-width:1000px;margin:0 auto;padding:28px 0 14px;border-bottom:2px solid var(--ink)}
+  header .k{font-size:13px;color:var(--muted)}
+  header h1{margin:2px 0 4px;font-size:24px;font-weight:700}
+  header p{margin:0;font-size:14px;color:var(--muted)}
+  main{max-width:1040px;margin:0 auto;padding:0 20px 60px}
+  nav{display:flex;gap:0;border-bottom:1px solid var(--line);margin:0 0 22px}
+  nav button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);
+    padding:12px 16px 9px;font-size:15px;cursor:pointer;margin-bottom:-1px}
+  nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
   section[hidden]{display:none}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:14px 16px;margin-bottom:14px}
-  .card h2{margin:0 0 3px;font-size:16px}
-  .card .sub{margin:0 0 10px;color:var(--muted);font-size:13px}
-  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  button.act{border:0;background:var(--accent);color:#fff;padding:8px 14px;
-    border-radius:7px;font-size:14px;cursor:pointer}
-  button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-  button.gold{background:var(--gold);color:#fff}
-  .stat{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 2px}
-  .stat div{min-width:96px}
-  .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-  .stat span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-  .meter{height:16px;border-radius:8px;overflow:hidden;display:flex;border:1px solid var(--line);margin-top:8px}
+  .card{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+  .card:last-child{border-bottom:0}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .card .sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  button.act{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:7px 12px;
+    border-radius:3px;font-size:14px;cursor:pointer}
+  button.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+  button.ghost:hover{border-color:var(--accent)}
+  button.gold{background:var(--accent);color:#fff}
+  .stat{display:flex;gap:0;flex-wrap:wrap;margin:14px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat div{min-width:120px;padding:8px 18px 8px 0;margin-right:18px}
+  .stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .meter{height:10px;overflow:hidden;display:flex;margin-top:10px}
   .meter i{display:block;height:100%}
-  .legend{font-size:12px;color:var(--muted);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+  .legend{font-size:13px;color:var(--muted);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
   .legend em{font-style:normal;display:inline-flex;align-items:center;gap:5px}
-  .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .sw{width:10px;height:10px;display:inline-block}
   svg{touch-action:none;max-width:100%;height:auto;display:block}
-  .fields{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-  .f{display:flex;flex-direction:column;gap:3px}
-  .f label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  .f input{width:82px;padding:6px 7px;border:1px solid var(--line);border-radius:6px;
-    background:var(--bg);color:var(--ink);font-size:14px}
-  .msg{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--soft)}
-  .msg.bad{background:var(--warn-soft)}
-  .msg b{color:var(--accent)}
-  .board{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .board button{flex:1 1 84px;border:1px solid var(--line);border-radius:8px;background:var(--card);
-    color:var(--ink);padding:8px 4px;font-size:12px;cursor:pointer;text-align:center}
-  .board button .w{display:block;font-size:11px;color:var(--muted)}
+  .fields{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .f{display:flex;flex-direction:column;gap:2px}
+  .f label{font-size:12.5px;color:var(--muted)}
+  .f input{width:84px;padding:5px 6px;border:1px solid var(--line);border-radius:2px;
+    background:var(--card);color:var(--ink);font-size:14px}
+  .msg{margin-top:12px;font-size:14px;padding:4px 0 4px 12px;border-left:3px solid var(--accent)}
+  .msg.bad{border-left-color:var(--warn)}
+  .msg b{color:var(--ink)}
+  .board{display:grid;grid-template-columns:repeat(8,1fr);gap:0;margin-top:6px;border:1px solid var(--line)}
+  .board button{border:0;border-right:1px solid var(--line);background:var(--card);
+    color:var(--ink);padding:8px 2px;font-size:12px;cursor:pointer;text-align:center}
+  .board button:last-child{border-right:0}
+  .board button .w{display:block;font-size:12px;color:var(--muted)}
   .board button .l{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
-  .board button.frozen{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--soft)}
-  .board button.slushy{background:var(--mid)}
-  .board button.has{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .board button.has .w{color:#fff;opacity:.85}
-  .log{margin-top:10px;font-size:13px;max-height:168px;overflow:auto}
-  .log div{padding:5px 0;border-bottom:1px solid var(--line)}
-  .log .yes{color:var(--accent)} .log .no{color:var(--warn)}
-  footer{max-width:1160px;margin:0 auto;padding:0 14px 40px;color:var(--muted);font-size:12px}
-  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:12px}
-  .grid4 h3{margin:0 0 4px;font-size:13px;color:var(--accent)}
-  table.mt{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px;font-variant-numeric:tabular-nums}
-  table.mt th,table.mt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:center}
+  .board button.frozen{background:var(--soft)}
+  .board button.slushy{background:var(--card)}
+  .board button.has .l{color:var(--accent)}
+  .board button:hover{outline:2px solid var(--accent);outline-offset:-2px}
+  .log{margin-top:6px;font-size:14px}
+  .log div{padding:7px 0;border-bottom:1px solid var(--line)}
+  .log .yes{color:var(--ink)} .log .no{color:var(--warn)}
+  footer{max-width:1000px;margin:0 auto;padding:12px 0 40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+  .hint{font-size:13px;color:var(--muted);margin-top:8px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:18px 24px}
+  .grid4 h3{margin:0 0 2px;font-size:14px}
+  table.mt{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;font-variant-numeric:tabular-nums}
+  table.mt th,table.mt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
   table.mt th:first-child,table.mt td:first-child{text-align:left;white-space:nowrap}
-  table.mt thead th{color:var(--accent);font-size:12px}
+  table.mt thead th{color:var(--muted);font-weight:600;border-bottom:1px solid var(--ink)}
   table.mt tr.key td{font-weight:700}
   table.mt td.neg{color:var(--warn);font-weight:700}
   table.mt td.diff{color:var(--accent);font-weight:700;background:var(--soft)}
-  table.mt input{width:52px;padding:3px 4px;border:1px solid var(--accent2);border-radius:5px;
-    background:var(--soft);color:var(--ink);font-size:13px;text-align:center}
-  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  table.mt input{width:52px;padding:2px 4px;border:1px solid var(--line);border-radius:2px;
+    background:var(--soft);color:var(--ink);font-size:13.5px;text-align:right}
 </style>
 </head>
 <body>
 <header>
-  <div class="k">IE216 · Lecture 10 · Aggregate Planning &amp; Master Scheduling</div>
-  <h1>계획 놀이터</h1>
-  <p>① 막대를 끌어 총괄생산계획을 그린다. ② MPS 로트를 걸고 PAB · ATP · ATP-C · ATP-CL을 표와 그래프로 본다.</p>
+  <div class="k">IE216 생산경영론 · Lecture 10 Aggregate Planning and Master Scheduling</div>
+  <h1>총괄생산계획 · MPS 실습기</h1>
+  <p>막대를 끌어 기간별 생산량을 정하고, MPS 로트를 걸어 PAB · ATP · ATP-C · ATP-CL을 표와 그래프로 확인한다.</p>
 </header>
 
 <main>
   <nav role="tablist">
-    <button role="tab" id="t1" aria-selected="true" onclick="tab(1)">① 총괄생산계획 (Aggregate Planning)</button>
-    <button role="tab" id="t2" aria-selected="false" onclick="tab(2)">② 기준생산계획 (MPS)</button>
+    <button role="tab" id="t1" aria-selected="true" onclick="tab(1)">총괄생산계획 (Aggregate Planning)</button>
+    <button role="tab" id="t2" aria-selected="false" onclick="tab(2)">기준생산계획 (MPS)</button>
   </nav>
 
   <!-- ══════════ TAB 1 ══════════ -->
@@ -124,9 +126,9 @@
     </div>
 
     <div class="card">
-      <h2>끌어서 계획 그리기</h2>
-      <p class="sub">막대를 위아래로 끌면 그 기간 생산량이 바뀐다. 막대를 누르고 방향키로도 조절된다.
-        회색 계단이 수요, 초록 면적이 들고 있는 재고, 주황 면적이 밀린 주문이다.</p>
+      <h2>기간별 생산량 정하기</h2>
+      <p class="sub">막대를 위아래로 끌면 그 기간 생산량이 바뀐다. 막대를 누른 뒤 방향키로도 바꿀 수 있다.
+        회색 계단이 수요, 초록 면적이 보유 재고, 주황 면적이 백오더다.</p>
       <div id="play"></div>
       <div class="legend">
         <em><i class="sw" style="background:var(--muted)"></i>수요</em>
@@ -158,9 +160,9 @@
   <!-- ══════════ TAB 2 ══════════ -->
   <section id="s2" hidden>
     <div class="card">
-      <h2>MPS · 8주를 책임진다</h2>
-      <p class="sub">주를 누르면 70개짜리 MPS 로트가 하나 붙고, 누를 때마다 하나씩 늘었다가 0으로 돌아간다.
-        PAB(투영재고)가 0 아래로 내려가지 않게 만드는 것이 1차 목표다.</p>
+      <h2>MPS 걸기 (8주)</h2>
+      <p class="sub">주 칸을 누를 때마다 그 주 MPS가 로트 하나(70개)씩 늘고, 세 개를 넘기면 0으로 돌아간다.
+        먼저 PAB(투영재고)가 0 아래로 내려가는 주가 없게 만든다.</p>
       <div class="board" id="board"></div>
       <div class="stat">
         <div><span>부족한 주</span><b id="gShort">—</b></div>
@@ -180,20 +182,20 @@
         <button class="act ghost" onclick="preset('short')">5주 주문 90 (ATP-CL 예시)</button>
         <button class="act ghost" onclick="resetGame()">MPS 비우기</button>
       </div>
-      <div class="msg" id="m2">주 칸을 눌러 MPS를 직접 걸어 보고, 두 버튼과 비교한다.
+      <div class="msg" id="m2">주 칸을 눌러 MPS를 직접 걸고, 교재 규칙·최적해 버튼 결과와 비교한다.
         아래 표의 확정주문 칸은 직접 고칠 수 있다.</div>
     </div>
 
     <div class="card">
       <h2>MPS 표</h2>
-      <p class="sub">강의 슬라이드와 같은 표다. 요구량 = max(예측, 확정주문). 초록 칸(예측·확정주문)은 고칠 수 있다.</p>
+      <p class="sub">강의 슬라이드와 같은 형식이다. 요구량 = max(예측, 확정주문). 초록 칸(예측·확정주문)은 숫자를 바꿀 수 있다.</p>
       <div style="overflow-x:auto"><table id="tbl2" class="mt"></table></div>
       <div class="msg" id="m3"></div>
     </div>
 
     <div class="card">
-      <h2>네 줄을 그래프로</h2>
-      <p class="sub">PAB · 이산 ATP · ATP-C · ATP-CL을 따로 그린다. ATP-CL 그래프의 회색 점선은 ATP-C다.</p>
+      <h2>PAB · ATP · ATP-C · ATP-CL 그래프</h2>
+      <p class="sub">표의 네 줄을 하나씩 그렸다. ATP-CL 그래프의 회색 점선은 비교용 ATP-C다.</p>
       <div class="grid4">
         <div><h3>PAB (투영재고)</h3><div id="gPAB"></div></div>
         <div><h3>ATP (이산)</h3><div id="gATP"></div></div>
@@ -207,7 +209,7 @@
 
     <div class="card">
       <h2>영업의 네 가지 요청</h2>
-      <p class="sub">"What Can You Promise?" 슬라이드의 네 건이다. 지금 걸어 둔 MPS로 각각 무엇이라 답해야 하는지 바로 계산한다.</p>
+      <p class="sub">"What Can You Promise?" 슬라이드의 네 건이다. 지금 걸어 둔 MPS 기준으로 답을 계산한다.</p>
       <div class="log" id="log"></div>
     </div>
   </section>
@@ -284,11 +286,12 @@ function draw(){
   });
   // draggable bars
   out.forEach((p,i)=>{
-    const x = PL + i*bw + bw*0.26, w = bw*0.48;
+    const x = PL + i*bw + bw*0.3, w = bw*0.4;
     g += `<rect class="bar" data-i="${i}" x="${x}" y="${yOf(p)}" width="${w}" height="${yOf(0)-yOf(p)}"
-            rx="4" fill="var(--accent)" tabindex="0" style="cursor:ns-resize"/>
-          <rect class="grip" data-i="${i}" x="${x-4}" y="${yOf(p)-9}" width="${w+8}" height="18" rx="6"
-            fill="var(--accent)" opacity=".9" style="cursor:ns-resize"/>
+            fill="var(--accent)" opacity=".85" tabindex="0" style="cursor:ns-resize"/>
+          <rect class="grip" data-i="${i}" x="${x-6}" y="${yOf(p)-10}" width="${w+12}" height="20"
+            fill="transparent" style="cursor:ns-resize"/>
+          <line x1="${x-3}" x2="${x+w+3}" y1="${yOf(p)}" y2="${yOf(p)}" stroke="var(--ink)" stroke-width="2.5" pointer-events="none"/>
           <text x="${x+w/2}" y="${yOf(p)-15}" font-size="12" font-weight="700"
             fill="var(--accent)" text-anchor="middle">${p}</text>
           <text x="${PL+i*bw+bw/2}" y="${H-12}" font-size="11" fill="var(--muted)" text-anchor="middle">${i+1}기</text>`;
@@ -352,7 +355,7 @@ function stats(rows){
   const m = document.getElementById('m1');
   m.className = 'msg' + (short ? ' bad' : '');
   m.innerHTML = short
-    ? `밀린 주문이 ${short}개 기간에 생겼다. 백오더 한 개에 ${won(V('cB'))}, 재고 한 개에 ${won(V('cI'))}다. <b>어느 쪽이 싼지 비교해 보라.</b>`
+    ? `밀린 주문이 ${short}개 기간에 생겼다. 백오더 한 개에 ${won(V('cB'))}, 재고 한 개에 ${won(V('cI'))}다. <b>어느 쪽이 싼지 비교해 본다.</b>`
     : `결품 없이 끝났다. 총비용 <b>${won(sum(rows,'cp')+sum(rows,'ci')+sum(rows,'cb'))}</b>. 교재 평준화안은 ${won(LEVEL_COST())}다.`;
 }
 
@@ -369,8 +372,8 @@ function table(rows){
                 ['기간 비용', null, i=>rows[i].cp+rows[i].ci+rows[i].cb,
                   sum(rows,'cp')+sum(rows,'ci')+sum(rows,'cb'), true]];
   let h = '<thead><tr>' + head.map(x=>
-    `<th style="text-align:${x==='항목'?'left':'right'};font-size:11px;letter-spacing:.07em;
-     text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent);padding:6px 7px">${x}</th>`).join('') + '</tr></thead><tbody>';
+    `<th style="text-align:${x==='항목'?'left':'right'};font-size:13px;font-weight:600;
+     color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 7px">${x}</th>`).join('') + '</tr></thead><tbody>';
   defs.forEach(([label,_,f,tot,isMoney],ri)=>{
     const bold = ri === defs.length-1;
     h += `<tr${bold?' style="font-weight:700;background:var(--soft)"':''}>
@@ -419,7 +422,7 @@ function solve(){
   m.className = 'msg';
   m.innerHTML = `이 비용표에서 가장 싼 계획은 <b>${won(best.c)}</b>, 생산 ${best.path.join(' · ')}다.
     교재가 손으로 만든 평준화안은 ${won(LEVEL_COST())}였다.
-    <b>시행착오법은 만든 것 중에서만 고를 수 있다</b>는 말이 이 차이다.`;
+    시행착오법은 직접 만들어 본 안 중에서만 고르기 때문에 <b>이만큼 차이가 난다</b>.`;
 }
 
 /* ════════════ TAB 2 : master schedule game ════════════ */
@@ -497,7 +500,7 @@ function mini(id, vals, kind, opt={}){
   let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
   for (let i=0;i<8;i++){
     const zone = i<FROZEN ? 'var(--accent)' : (i<FROZEN+SLUSHY ? 'var(--accent2)' : 'var(--soft)');
-    g += `<rect x="${L+i*bw+1}" y="${H-12}" width="${bw-2}" height="5" rx="2" fill="${zone}" opacity=".7"/>`;
+    g += `<rect x="${L+i*bw+1}" y="${H-12}" width="${bw-2}" height="4" fill="${zone}" opacity=".7"/>`;
     g += `<text x="${X(i)}" y="${H-17}" font-size="11" fill="var(--muted)" text-anchor="middle">${i+1}</text>`;
   }
   g += `<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="var(--muted)" stroke-width="1"/>`;
@@ -513,7 +516,7 @@ function mini(id, vals, kind, opt={}){
   if (kind==='bar'){
     vals.forEach((v,i)=>{ if (v===null) return;
       const y0=Y(0), y1=Y(v);
-      g += `<rect x="${L+i*bw+bw*.2}" y="${Math.min(y0,y1)}" width="${bw*.6}" height="${Math.max(2,Math.abs(y1-y0))}" rx="3" fill="${col(v)}"/>`;
+      g += `<rect x="${L+i*bw+bw*.2}" y="${Math.min(y0,y1)}" width="${bw*.6}" height="${Math.max(2,Math.abs(y1-y0))}" fill="${col(v)}"/>`;
       g += `<text x="${X(i)}" y="${v<0? y1+13 : y1-5}" font-size="12" font-weight="700" fill="${col(v)}" text-anchor="middle">${v}</text>`;
     });
   } else if (kind==='step'){
@@ -563,11 +566,11 @@ function table2(){
   if (!r.mps.some(x=>x>0)){ m.className='msg'; m.innerHTML='아직 MPS가 없다. 위 주 칸을 누르거나 <b>교재 규칙으로 MPS 걸기</b>를 누른다.'; return; }
   if (!neg.length){
     m.className='msg';
-    m.innerHTML = `이산 ATP에 음수가 없다. 모든 MPS 로트가 자기 구간 확정주문을 다 감당하므로 <b>ATP-CL = ATP-C</b>다.`;
+    m.innerHTML = `이산 ATP에 음수가 없다. MPS 로트마다 자기 구간 확정주문을 다 채우므로 앞에서 떼어 둘 양이 없고, <b>ATP-CL = ATP-C</b>다.`;
   } else {
     m.className='msg bad';
     m.innerHTML = `${neg.join('·')}주 이산 ATP가 음수다. 그 MPS 로트만으로는 확정주문을 못 채운다. ` +
-      `ATP-C는 그대로 더해 앞 주에 너무 많이 약속하게 두고, ATP-CL은 그만큼 앞 MPS 주에서 미리 떼어 ` +
+      `ATP-C는 그 음수를 그냥 더하므로 앞 주에서 실제보다 많이 약속하게 된다. ATP-CL은 모자라는 양을 앞 MPS 주에서 미리 떼어 ` +
       (diff.length ? `<b>${diff.join('·')}주</b> 값을 줄인다.` : '둔다.');
   }
 }
@@ -587,10 +590,10 @@ function render2(){
 }
 
 const REQUESTS = [
-  {w:3, qty:60, kind:'order',  t:'“3주에 60개 더 됩니까?”'},
-  {w:1, qty:0,  kind:'move',   t:'“1주 주문을 2주로 옮겨 주세요.”'},
-  {w:7, qty:100,kind:'order',  t:'“7주에 100개요.”'},
-  {w:8, qty:0,  kind:'cancel', t:'“8주 주문은 취소할게요.”'}
+  {w:3, qty:60, kind:'order',  t:'"3주에 60개 더 됩니까?"'},
+  {w:1, qty:0,  kind:'move',   t:'"1주 주문을 2주로 옮겨 주세요."'},
+  {w:7, qty:100,kind:'order',  t:'"7주에 100개요."'},
+  {w:8, qty:0,  kind:'cancel', t:'"8주 주문은 취소할게요."'}
 ];
 function zoneOf(w){ return w<=FROZEN ? 'frozen' : (w<=FROZEN+SLUSHY ? 'slushy' : 'liquid'); }
 
@@ -608,10 +611,10 @@ function requests(){
     }
     if (r.kind === 'move')
       return {ok:false, t:`${r.t} → ${r.w}주는 ${z} 구간이다. ` +
-        (z==='frozen' ? '바꾸는 값이 크거나 아예 불가능하다. 얼마가 드는지를 같이 알려 줘야 한다.'
+        (z==='frozen' ? '바꾸려면 비용이 크거나 아예 불가능하다. 비용이 얼마인지 함께 알려 준다.'
                       : '맞교환이 필요하다.')};
     return {ok:true, t:`${r.t} → ${r.w}주는 ${z} 구간이라 쉽게 처리된다. ` +
-      '애초에 그 구간의 납기 약속은 잠정적이었다.'};
+      '그 구간의 납기 약속은 처음부터 잠정적이다.'};
   });
 }
 
@@ -663,7 +666,7 @@ function solveMPS(){
   document.getElementById('m2').className = 'msg';
   document.getElementById('m2').innerHTML =
     `재고를 가장 적게 두는 배치는 <b>${weeks.join('주 · ')}주</b>, 재고 합계 <b>${fmt(best.hold)}개</b>다. ` +
-    `교재 규칙과 같다면, <b>“모자랄 때 그 주에 건다”는 규칙이 이 조건에서는 최적이라는 뜻</b>이다. ` +
+    `교재 규칙과 결과가 같다면, 이 조건에서는 <b>"모자라는 주에 로트를 건다"는 규칙이 최적</b>이다. ` +
     `안전재고나 로트 크기를 바꾸면 둘이 갈라진다.`;
 }
 
