@@ -6,8 +6,8 @@ const NEWS_ITEMS = [
         badge: null,
         title: { ko: '제22회 한국대학생 산업공학 프로젝트 경진대회 금상 수상', en: 'Gold Prize at the 22nd Korean Undergraduate IE Project Competition' },
         desc: {
-            ko: '최승현 학생이 대한산업공학회 주최 「제22회 한국대학생 산업공학 프로젝트 경진대회」에서 <strong>「압력 기반 하역을 반영한 수소 재고-배송 최적화」</strong>로 금상을 수상하였습니다.',
-            en: 'Seunghyeon Choi won the Gold Prize at the 22nd Korean Undergraduate Industrial Engineering Project Competition hosted by the Korean Institute of Industrial Engineers (KIIE) with the project <strong>"Hydrogen Inventory-Routing Optimization with Pressure-Based Unloading"</strong>.'
+            ko: '최승현 학생이 대한산업공학회 주최 「제22회 한국대학생 산업공학 프로젝트 경진대회」에서 <strong>「압력 기반 하역을 반영한 수소 재고-배송 최적화」</strong>로 금상을 수상하였습니다. 12월 3일 부산 BPEX에서 열린 대한산업공학회 추계학술대회에서 최승현 학생은 충전소 방문 순서와 트레일러 잔압이 수소 압축 비용에 미치는 영향을 설명했습니다. 현장 사진에는 프로젝트 발표와 시상식, 연구실 구성원들이 함께한 식사 자리를 담았습니다.',
+            en: 'Seunghyeon Choi won the Gold Prize at the 22nd Korean Undergraduate Industrial Engineering Project Competition hosted by the Korean Institute of Industrial Engineers (KIIE) with the project <strong>"Hydrogen Inventory-Routing Optimization with Pressure-Based Unloading"</strong>. At the KIIE Fall Conference on December 3 at BPEX in Busan, Choi explained how station visit order and the pressure remaining in a tube trailer affect hydrogen compression costs. The photos follow the presentation, award ceremony and a meal with the lab.'
         }
     },
     {
