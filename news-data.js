@@ -18,8 +18,8 @@ const NEWS_ITEMS = [
             "en": "IO-LAB Presents Urban Drone Delivery Research at APIEMS 2026"
         },
         "desc": {
-            "ko": "김석중 연구원과 정호영 교수가 부산항국제전시컨벤션센터(BPEX)에서 열린 제26회 아시아·태평양 산업공학 및 경영시스템 국제학술대회(APIEMS 2026)에 참가했습니다. 김석중 연구원은 바람을 고려해 도심 배송 드론의 비행 고도를 경로 구간별로 선택하는 공동 연구를 발표했습니다.",
-            "en": "Seokjung Kim and Prof. Ho Young Jeong attended the 26th Asia-Pacific Industrial Engineering and Management Systems Conference (APIEMS 2026) at BPEX in Busan. Kim presented their joint study on selecting flight altitudes for individual segments of urban drone delivery routes under wind conditions."
+            "ko": "김석중 연구원과 정호영 교수가 부산항국제전시컨벤션센터(BPEX)에서 열린 제26회 아시아·태평양 산업공학 및 경영시스템 국제학술대회(APIEMS 2026)에 참가했습니다. 김석중 연구원은 바람을 고려해 도심 배송 드론의 비행 고도를 경로 구간별로 선택하는 공동 연구를 발표했습니다. 세션을 마친 뒤 발표자들과 기념사진을 찍었습니다. 호텔에서 바라본 부산 풍경은 영상에 담았고, 저녁에는 밀양갈비에서 함께 식사했습니다.",
+            "en": "Seokjung Kim and Prof. Ho Young Jeong attended the 26th Asia-Pacific Industrial Engineering and Management Systems Conference (APIEMS 2026) at BPEX in Busan. Kim presented their joint study on selecting flight altitudes for individual segments of urban drone delivery routes under wind conditions. After the session, the presenters gathered for a group photo. The gallery also includes a short video of Busan from our hotel and a photo from dinner at Miryang Galbi."
         }
     },
     {
