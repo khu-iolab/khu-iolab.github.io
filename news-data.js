@@ -11,6 +11,18 @@ const NEWS_ITEMS = [
         }
     },
     {
+        "date": "2026.12.01",
+        "badge": null,
+        "title": {
+            "ko": "APIEMS 2026에서 도심 드론 배송 연구 발표",
+            "en": "IO-LAB Presents Urban Drone Delivery Research at APIEMS 2026"
+        },
+        "desc": {
+            "ko": "김석중 연구원과 정호영 교수가 부산항국제전시컨벤션센터(BPEX)에서 열린 제26회 아시아·태평양 산업공학 및 경영시스템 국제학술대회(APIEMS 2026)에 참가했습니다. 김석중 연구원은 바람을 고려해 도심 배송 드론의 비행 고도를 경로 구간별로 선택하는 공동 연구를 발표했습니다.",
+            "en": "Seokjung Kim and Prof. Ho Young Jeong attended the 26th Asia-Pacific Industrial Engineering and Management Systems Conference (APIEMS 2026) at BPEX in Busan. Kim presented their joint study on selecting flight altitudes for individual segments of urban drone delivery routes under wind conditions."
+        }
+    },
+    {
         date: '2026.10.23',
         badge: null,
         title: { ko: '한국디지털산업학회 이사 부임', en: 'Appointed Director of KDIS' },
